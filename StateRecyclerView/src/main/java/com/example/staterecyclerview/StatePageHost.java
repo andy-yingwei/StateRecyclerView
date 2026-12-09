@@ -12,23 +12,17 @@ import androidx.annotation.Nullable;
 
 /**
  * 空态/错误态页面宿主，挂到父 FrameLayout 上并叠层铺满。
- * 支持传入 View 或 layoutRes，布局中可不写默认 id，业务自行通过 getEmptyView/getErrorView 绑定。
+ * 支持传入 View 或 layoutRes；布局中可不写默认 id，业务自行通过 getEmptyView/getErrorView 绑定。
  */
 public class StatePageHost {
 
-    @NonNull
-    private final View emptyView;
-    @NonNull
-    private final View errorView;
+    @NonNull private final View emptyView;
+    @NonNull private final View errorView;
 
-    @Nullable
-    private TextView tvEmpty;
-    @Nullable
-    private TextView tvError;
-    @Nullable
-    private Button btnEmpty;
-    @Nullable
-    private Button btnError;
+    @Nullable private TextView tvEmpty;
+    @Nullable private TextView tvError;
+    @Nullable private Button btnEmpty;
+    @Nullable private Button btnError;
 
     /** 传入已有 View（自定义页推荐） */
     public StatePageHost(@NonNull FrameLayout parent,
@@ -47,10 +41,9 @@ public class StatePageHost {
         if (emptyLayoutRes == 0 || errorLayoutRes == 0) {
             throw new IllegalArgumentException("empty/error layoutRes must not be 0");
         }
-        this.emptyView = LayoutInflater.from(parent.getContext())
-                .inflate(emptyLayoutRes, parent, false);
-        this.errorView = LayoutInflater.from(parent.getContext())
-                .inflate(errorLayoutRes, parent, false);
+        LayoutInflater inflater = LayoutInflater.from(new SrvThemeContext(parent.getContext()));
+        this.emptyView = inflater.inflate(emptyLayoutRes, parent, false);
+        this.errorView = inflater.inflate(errorLayoutRes, parent, false);
         bindIds();
         attach(parent);
     }
@@ -64,6 +57,9 @@ public class StatePageHost {
     }
 
     private void attach(@NonNull FrameLayout parent) {
+        // 遮罩层吃掉触摸：空/错态手势不应穿透到下层刷新容器，重试统一走按钮
+        emptyView.setClickable(true);
+        errorView.setClickable(true);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT);
@@ -89,18 +85,18 @@ public class StatePageHost {
         if (btnError != null) btnError.setOnClickListener(v -> r.run());
     }
 
-    @NonNull
-    public View getEmptyView() {
-        return emptyView;
-    }
+    @NonNull public View getEmptyView() { return emptyView; }
 
-    @NonNull
-    public View getErrorView() {
-        return errorView;
-    }
+    @NonNull public View getErrorView() { return errorView; }
 
     public void apply(@NonNull ViewState state) {
         emptyView.setVisibility(state == ViewState.EMPTY ? View.VISIBLE : View.GONE);
         errorView.setVisibility(state == ViewState.ERROR ? View.VISIBLE : View.GONE);
+    }
+
+    /** release() 调用：清掉按钮监听，断开对外部 Runnable 的引用 */
+    public void release() {
+        if (btnEmpty != null) btnEmpty.setOnClickListener(null);
+        if (btnError != null) btnError.setOnClickListener(null);
     }
 }

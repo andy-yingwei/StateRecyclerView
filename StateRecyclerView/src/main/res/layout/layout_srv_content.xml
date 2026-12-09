@@ -2,6 +2,11 @@
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <!--
+        ClassicsHeader 提供「下拉可以刷新 / 释放立即刷新 / 正在刷新 / 刷新完成」文字提示头，
+        在 StateRecyclerView.init() 里通过 setRefreshHeader(new ClassicsHeader(srvThemeCtx)) 挂上。
+        上拉加载保持禁用（XML + 代码双保险），本控件不做分页。
+    -->
     <com.scwang.smart.refresh.layout.SmartRefreshLayout
         android:id="@+id/srv_refresh"
         android:layout_width="match_parent"

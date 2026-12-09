@@ -3,10 +3,9 @@
     android:width="72dp"
     android:height="72dp"
     android:viewportWidth="24"
-    android:viewportHeight="24"
-    android:tint="?attr/colorOnSurfaceVariant">
+    android:viewportHeight="24">
 
-    <!-- 空盒子图标 -->
+    <!-- 空盒子图标；着色由 ImageView 的 android:tint 提供 -->
     <path
         android:fillColor="#000000"
         android:pathData="

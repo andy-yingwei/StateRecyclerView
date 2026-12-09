@@ -16,7 +16,7 @@
         android:enableOnBackInvokedCallback="true">
 
         <activity
-            android:name="com.example.mystaterecyclerview.StateStudioTestActivity"
+            android:name="com.example.mystaterecyclerview.StateRecyclerViewTestActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

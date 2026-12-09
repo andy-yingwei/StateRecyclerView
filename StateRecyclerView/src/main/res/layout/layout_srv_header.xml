@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    默认刷新头。单独成一个布局，是为了让 ClassicsHeader 的 XML 属性生效：
+    header 以前是 init() 里直接 new 出来的，那时 srlPrimaryColor / srlAccentColor
+    写在父容器上不生效；现在改为 inflate 本布局。
+
+    两个颜色用 ?attr/ 引用，在 SrvThemeContext 下 inflate（只补不覆盖），
+    因此默认跟随宿主主题：
+      背景           = ?attr/colorSurface
+      文字/箭头/进度圈 = ?attr/colorOnSurfaceVariant   （由 srlAccentColor 统管）
+    业务若要覆盖，用 srv_headerBackgroundColor / srv_headerAccentColor /
+    srv_headerArrowDrawable 三个属性，或 init 后调 getClassicsHeader() 的 setter。
+-->
+<com.scwang.smart.refresh.header.ClassicsHeader
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:srlPrimaryColor="?attr/colorSurface"
+    app:srlAccentColor="?attr/colorOnSurfaceVariant" />

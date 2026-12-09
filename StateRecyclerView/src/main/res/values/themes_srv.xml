@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        库私有主题：仅用于 inflate 库自带的默认空/错/骨架布局。
+        不定义任何 item，全部由 Material3 parent 提供；配合 SrvThemeContext 的
+        applyStyle(resId, false)「只补不覆盖」——宿主主题已定义的颜色角色保持不变，
+        缺失的 M3 属性（colorOnSurfaceVariant / colorOutline /
+        materialButtonOutlinedStyle 等）由这里补齐。
+
+        这样库默认资源不再依赖「宿主 Activity 恰好是 M3 主题」：
+        宿主是 M2、AppCompat 主题、或自定义主题且没覆盖这些 M3 角色时，也不会
+        在 inflate 时抛 "Failed to resolve attribute"。
+    -->
+    <style name="Theme.StateRecyclerView" parent="Theme.Material3.DayNight.NoActionBar" />
+</resources>

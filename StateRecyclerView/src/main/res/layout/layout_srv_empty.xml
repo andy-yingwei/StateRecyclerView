@@ -11,20 +11,28 @@
         android:orientation="vertical"
         android:gravity="center">
 
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:src="@drawable/ic_srv_empty"
+            android:tint="?attr/colorOnSurfaceVariant"
+            android:contentDescription="@string/srv_empty_title" />
+
         <TextView
             android:id="@+id/tv_empty_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="暂无数据"
+            android:layout_marginTop="12dp"
+            android:text="@string/srv_empty_title"
             android:textSize="16sp"
             android:textColor="?attr/colorOnSurface" />
 
         <Button
             android:id="@+id/btn_empty_refresh"
-            style="?materialButtonOutlinedStyle"
+            style="?attr/materialButtonOutlinedStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="刷新" />
+            android:text="@string/srv_empty_action" />
     </LinearLayout>
 </FrameLayout>

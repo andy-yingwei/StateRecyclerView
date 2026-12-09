@@ -36,6 +36,7 @@ android {
 dependencies {
     implementation libs.appcompat
     implementation libs.material
+    implementation libs.swiperefreshlayout
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core
@@ -48,14 +49,14 @@ dependencies {
     implementation "com.facebook.shimmer:shimmer:0.5.0"
 
     // Glide用于加载图片
-    implementation 'com.github.bumptech.glide:glide:4.16.0' // Glide加载图片
-    implementation 'jp.wasabeef:glide-transformations:4.3.0'// Glide圆角
-    implementation 'com.github.andy-yingwei:GlideHelper:v1.0.1'// GlideHelper帮助类
-    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0' // Glide 的注解处理器
-    implementation "com.github.bumptech.glide:okhttp3-integration:4.16.0" // Glide+OKHttp3
+    //implementation 'com.github.bumptech.glide:glide:4.16.0' // Glide加载图片
+    //implementation 'jp.wasabeef:glide-transformations:4.3.0'// Glide圆角
+    //implementation 'com.github.andy-yingwei:GlideHelper:v1.0.1'// GlideHelper帮助类
+    //annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0' // Glide 的注解处理器
+    //implementation "com.github.bumptech.glide:okhttp3-integration:4.16.0" // Glide+OKHttp3
 
     // sparkbutton用于创建具有类似Twitter心形动画效果的按钮
-    implementation 'com.github.varunest:sparkbutton:1.0.6'
+    //implementation 'com.github.varunest:sparkbutton:1.0.6'
 
 }
 

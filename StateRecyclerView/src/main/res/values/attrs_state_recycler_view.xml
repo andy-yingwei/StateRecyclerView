@@ -2,8 +2,11 @@
 <resources>
     <declare-styleable name="StateRecyclerView">
         <attr name="srv_spanCount" format="integer"/>
-        <attr name="srv_showLoadingOnInit" format="boolean"/>
-        <attr name="srv_emptyText" format="string"/>
-        <attr name="srv_errorText" format="string"/>
+        <attr name="srv_enableRefresh" format="boolean"/>
+
+        <!-- 刷新头样式：不写则自动跟随主题（见 layout_srv_header.xml） -->
+        <attr name="srv_headerBackgroundColor" format="color"/>
+        <attr name="srv_headerAccentColor" format="color"/>
+        <attr name="srv_headerArrowDrawable" format="reference"/>
     </declare-styleable>
 </resources>
