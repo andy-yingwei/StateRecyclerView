@@ -1,21 +1,4 @@
-/*
- * ============================================================
- *  StateRecyclerView 测试台（配合「改造包」使用）
- * ------------------------------------------------------------
- *  放同一个包 com.example.staterecyclerview，R 直接可见。
- *  覆盖验证：
- *   1. 骨架扫光受控启停 / 两级加载提示
- *   2. 空错页按钮重试、AUTO 兜底
- *   3. 下拉手势刷新 与 代码触发刷新
- *   4. srv_enableRefresh 与 setRefreshEnabled
- *   5. 三个 FirstLoadStrategy（重绑）
- *   6. 重绑不清掉同 owner 下的其他观察者（statusObserver 专门盯这个）
- *   7. updateSpanCount 保留滚动位置
- *   8. LiveData 粘性重放（旋转屏幕）、release 生命周期
- *   9. 刷新头默认跟随主题 + getClassicsHeader() 运行时改配色/箭头
- *  没有引人任何新依赖去模拟网络：Handler + MutableLiveData，延迟 1 秒。
- * ============================================================
- */
+
 package com.example.mystaterecyclerview;
 
 import android.os.Bundle;
